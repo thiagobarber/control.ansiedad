@@ -119,27 +119,170 @@
   .feat h4{font-size:1.06rem;font-weight:600;margin-bottom:4px}
   .feat p{font-size:.94rem;color:var(--muted)}
 
-  /* Offer layout with mockup */
-  .offer-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center;margin:44px 0 0}
-  .offer-split .m-side{position:relative;text-align:center}
-  .offer-split .m-side:before{
-    content:"";position:absolute;inset:8% 6%;border-radius:50%;
-    background:radial-gradient(closest-side,rgba(124,108,240,.20),rgba(43,179,163,.14),transparent 72%);
-    filter:blur(6px);z-index:0;
+  /* ===== Modern Bonus Showcase ===== */
+  .bonus-box{
+    background: linear-gradient(180deg, #ffffff 0%, #f9fafc 100%);
+    border: 2px solid #e3e8f2;
+    border-radius: 24px;
+    padding: 38px 30px 30px;
+    margin: 36px 0 46px;
+    box-shadow: 0 14px 40px rgba(31,36,51,.06);
+    position: relative;
+    overflow: hidden;
   }
-  .offer-split .m-side img{position:relative;z-index:1;filter:drop-shadow(0 24px 40px rgba(31,36,51,.22));margin:0 auto}
-  .offer-split h3{font-size:1.5rem;font-weight:700;margin-bottom:6px;letter-spacing:-.3px}
-  .offer-split .lead{margin:0 0 20px}
-
-  .bonus{
-    background:linear-gradient(135deg,rgba(124,108,240,.08),rgba(43,179,163,.08));
-    border:1px dashed var(--lav);border-radius:var(--radius);padding:28px;margin:10px 0 46px;
+  .bonus-box::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--lav), var(--teal));
   }
-  .bonus h3{font-size:1.3rem;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-  .bonus ul{list-style:none;display:grid;gap:12px}
-  .bonus li{display:flex;gap:12px;align-items:flex-start;font-size:1rem}
-  .bonus li .g{color:var(--lav);font-weight:800}
-  .bonus .val{color:var(--muted);font-weight:600;margin-left:auto;white-space:nowrap}
+  .bonus-header{
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 28px;
+  }
+  .bonus-pill{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(124,108,240,.12), rgba(43,179,163,.12));
+    color: var(--lav);
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: .8px;
+    padding: 6px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(124,108,240,.25);
+    margin-bottom: 12px;
+  }
+  .bonus-title{
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -.4px;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .bonus-sub{
+    font-size: .95rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .bonus-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .bonus-card{
+    background: #ffffff;
+    border: 1px solid #e7ebf2;
+    border-radius: 18px;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(31,36,51,.04);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .bonus-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(124,108,240,.12);
+    border-color: rgba(124,108,240,.4);
+  }
+  .b-badge{
+    align-self: flex-start;
+    background: var(--ink);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    padding: 4px 12px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+  }
+  .b-icon{
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(124,108,240,.12), rgba(43,179,163,.14));
+    margin-bottom: 14px;
+  }
+  .b-icon svg{
+    width: 24px;
+    height: 24px;
+    stroke: var(--lav);
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .bonus-card h4{
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .bonus-card p{
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.5;
+    flex: 1;
+    margin-bottom: 18px;
+  }
+  .b-footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    font-size: .85rem;
+  }
+  .b-old{
+    color: var(--muted);
+    text-decoration: line-through;
+    font-weight: 500;
+  }
+  .b-free{
+    color: var(--teal-dark);
+    background: rgba(43,179,163,.12);
+    font-weight: 700;
+    font-size: .78rem;
+    padding: 4px 10px;
+    border-radius: 50px;
+    letter-spacing: .5px;
+  }
+  .bonus-total{
+    background: linear-gradient(135deg, rgba(124,108,240,.08), rgba(43,179,163,.08));
+    border: 1px dashed rgba(124,108,240,.35);
+    border-radius: 14px;
+    padding: 14px 20px;
+    text-align: center;
+  }
+  .b-total-text{
+    font-size: .95rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .b-total-text strong{
+    color: var(--ink);
+  }
+  .b-total-text .highlight{
+    color: var(--cta-dark);
+    font-weight: 800;
+  }
+  .b-total-text .sep{
+    color: var(--muted);
+    opacity: .5;
+  }
 
   /* Price card */
   .pricecard{
@@ -237,14 +380,14 @@
   @media (max-width:720px){
     .h1{font-size:2rem}
     .sub{font-size:1.05rem}
-    .offer-split{grid-template-columns:1fr;gap:26px;text-align:center}
-    .offer-split .m-side img{max-width:320px}
-    .offer-split .grid{text-align:left}
     .grid{grid-template-columns:1fr;gap:14px;margin:30px 0}
+    .bonus-box{padding:26px 18px 22px;margin:28px 0 36px}
+    .bonus-title{font-size:1.35rem}
+    .bonus-grid{grid-template-columns:1fr;gap:14px}
+    .b-total-text{flex-direction:column;gap:4px}
+    .b-total-text .sep{display:none}
     .reviews{grid-template-columns:1fr}
     .guarantee{flex-direction:column;text-align:center}
-    .bonus li{flex-wrap:wrap}
-    .bonus .val{margin-left:0}
     .offer,.social{padding:52px 0}
     .hero{padding:38px 0 50px}
     .mockup{width:86%;max-width:360px;margin:28px auto 8px}
@@ -252,7 +395,6 @@
     .cta{display:flex;width:100%;max-width:340px;margin:0 auto;font-size:1.05rem;padding:17px 24px}
     .cta-note,.pay{text-align:center}
     .pricecard{padding:26px 20px 34px}
-    .bonus{padding:22px 18px}
     footer .frow{flex-direction:column;text-align:center}
     footer a{margin:0 9px}
   }
@@ -329,14 +471,66 @@
       </div>
     </div>
 
-    <!-- Bonos -->
-    <div class="bonus">
-      <h3>🎁 Bonos exclusivos de hoy <span style="font-weight:400;font-size:.9rem;color:var(--muted)">(gratis con tu compra)</span></h3>
-      <ul>
-        <li><span class="g">✔</span> <span><strong>Audios guiados de relajación</strong> para escuchar antes de dormir.</span><span class="val">Valor 19 €</span></li>
-        <li><span class="g">✔</span> <span><strong>Diario de emociones imprimible</strong> para seguir tu progreso día a día.</span><span class="val">Valor 12 €</span></li>
-        <li><span class="g">✔</span> <span><strong>Guía rápida anti-crisis</strong>: 5 pasos para calmarte en menos de 3 minutos.</span><span class="val">Valor 14 €</span></li>
-      </ul>
+    <!-- Bonos Exclusivos -->
+    <div class="bonus-box">
+      <div class="bonus-header">
+        <span class="bonus-pill">🎁 3 REGALOS EXCLUSIVOS · INCLUIDOS HOY</span>
+        <h3 class="bonus-title">Acelera tu calma con estos 3 bonos gratuitos</h3>
+        <p class="bonus-sub">Recursos prácticos diseñados para complementar el programa y darte apoyo cuando más lo necesitas.</p>
+      </div>
+
+      <div class="bonus-grid">
+        <!-- Bono 1 -->
+        <div class="bonus-card">
+          <div class="b-badge">BONO #1</div>
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
+          <h4>Audios Guiados de Relajación</h4>
+          <p>Sesiones guiadas para calmar el ruido mental antes de dormir y descansar profundamente toda la noche.</p>
+          <div class="b-footer">
+            <span class="b-old">Valor: 19 €</span>
+            <span class="b-free">GRATIS HOY</span>
+          </div>
+        </div>
+
+        <!-- Bono 2 -->
+        <div class="bonus-card">
+          <div class="b-badge">BONO #2</div>
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10M6 14h6"/></svg>
+          </div>
+          <h4>Diario de Emociones y Progreso</h4>
+          <p>Plantilla imprimible para registrar tus detonantes, liberar pensamientos intrusivos y medir tus avances diarios.</p>
+          <div class="b-footer">
+            <span class="b-old">Valor: 12 €</span>
+            <span class="b-free">GRATIS HOY</span>
+          </div>
+        </div>
+
+        <!-- Bono 3 -->
+        <div class="bonus-card">
+          <div class="b-badge">BONO #3</div>
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h4>Guía SOS Anti-Crisis en 3 Minutos</h4>
+          <p>Protocolo de emergencia paso a paso para frenar en seco los momentos de pánico y agobio repentino.</p>
+          <div class="b-footer">
+            <span class="b-old">Valor: 14 €</span>
+            <span class="b-free">GRATIS HOY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total valor de bonos -->
+      <div class="bonus-total">
+        <div class="b-total-text">
+          <span>Valor total de los bonos: <strong>45 €</strong></span>
+          <span class="sep">•</span>
+          <span>Precio hoy: <strong class="highlight">0 € (100% GRATIS)</strong></span>
+        </div>
+      </div>
     </div>
 
     <!-- Precio + valor percibido -->
@@ -475,6 +669,6 @@
 </footer>
 
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-  <script defer src="https://presellfuga.lovable.app/tracker.js?site=256c09f2-3c63-4eb6-975b-fe4c9bf112a4"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64246ca5de21aaa',t:'MTc5NjI5NzgxNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64246ca5de21aaa',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>  <script defer src="https://presellfuga.lovable.app/tracker.js?site=256c09f2-3c63-4eb6-975b-fe4c9bf112a4"></script>
 </body>
 </html>
